@@ -1,0 +1,158 @@
+{
+  "_doc": "להעתיק לקובץ account-rules.json באותה תיקייה ולמלא. הערכים כאן הם דוגמה בלבד. ערך שה-source שלו מתחיל ב'הנחה' הוא הצעה ולא חוק מאושר, והשומר לא מעלה עליו ממצא מעל 🟡. תפקידים שנבדקים: paid ו-supervised. אפשר להוסיף לחשבון scope: {\"campaign_name_contains\": [...]} כדי לבדוק רק קמפיינים ששמם מכיל את הטקסט.",
+  "defaults": {
+    "creative": {
+      "max_newest_age_days": 21,
+      "max_top_ad_share": 0.7
+    },
+    "baseline_alert_ratio": 1.5,
+    "min_spend_for_zero_result_alert_ils": 100,
+    "material_change_gap_days": 14,
+    "business_numbers_max_age_days": 14,
+    "segment_opportunity": {
+      "min_share": 0.25,
+      "min_results": 4
+    },
+    "churn": {
+      "cost_rise_ratio": 1.3,
+      "complaint_window_days": 30
+    }
+  },
+  "accounts": {
+    "act_000000000000001": {
+      "client": "עסק לדוגמה",
+      "role": "paid",
+      "budget_caps": [
+        {
+          "from": "2030-01-01",
+          "max_daily_ils": 140,
+          "source": "מי אישר ומתי"
+        }
+      ],
+      "allowed_goals": [
+        "LEAD_GENERATION"
+      ],
+      "advantage_audience": {
+        "value": 0,
+        "exceptions": [],
+        "source": "מי אישר ומתי"
+      },
+      "age": {
+        "min_at_least": 20,
+        "max_at_least": 60,
+        "source": "הנחה"
+      },
+      "genders": {
+        "value": [
+          1,
+          2
+        ],
+        "source": "הנחה"
+      },
+      "max_radius_km": {
+        "value": 30,
+        "source": "הנחה"
+      },
+      "audience_network": {
+        "value": false,
+        "source": "מי אישר ומתי"
+      },
+      "target_cost_ils": {
+        "value": null,
+        "alert_ils": null,
+        "source": "אין יעד מאושר"
+      },
+      "business_funnel": {
+        "stages": [
+          "פנייה",
+          "פגישה",
+          "מכירה"
+        ],
+        "from": "בעל העסק, פעם בשבוע",
+        "source": "מי אישר ומתי"
+      },
+      "audience_intent": {
+        "genders": [
+          1,
+          2
+        ],
+        "age": [
+          30,
+          60
+        ],
+        "source": "למי המודעות כתובות"
+      },
+      "expectations": {
+        "text": "מה הלקוח אמר שהוא מצפה לקבל, במילים שלו",
+        "source": "מתי ואיפה"
+      },
+      "client_signals": [
+        {
+          "date": "2030-01-01",
+          "kind": "complaint",
+          "text": "מה הלקוח אמר",
+          "open": false,
+          "source": "מתי ואיפה"
+        }
+      ],
+      "prohibitions": [
+        "דברים שאסור לעשות בחשבון הזה"
+      ],
+      "allowed_goals_source": "מי אישר ומתי"
+    },
+    "act_000000000000002": {
+      "client": "חשבון משותף לדוגמה",
+      "role": "paid",
+      "scopes": [
+        {
+          "label": "עסק א",
+          "campaign_name_contains": [
+            "עסק א"
+          ],
+          "business_funnel": {
+            "stages": [
+              "פנייה",
+              "פגישה"
+            ],
+            "from": "בעל העסק"
+          }
+        },
+        {
+          "label": "עסק ב",
+          "campaign_name_contains": [
+            "עסק ב"
+          ]
+        }
+      ],
+      "pilot": {
+        "total_ils": 1000,
+        "since": "2030-01-01",
+        "until": "2030-01-31",
+        "source": "מי אישר ומתי"
+      },
+      "locales_required": {
+        "value": [],
+        "source": "מזהי שפה של מטא, אם חובה לטרגט שפה"
+      },
+      "real_result": {
+        "action": "offsite_conversion.fb_pixel_purchase",
+        "goals": [
+          "OFFSITE_CONVERSIONS"
+        ],
+        "source": "מי אישר ומתי"
+      }
+    },
+    "act_000000000000003": {
+      "client": "קליניקה רפואית לדוגמה",
+      "role": "paid",
+      "medical": {
+        "value": true,
+        "source": "לקוח רפואי: ad_preflight נכשל על מחיר, הנחה או 'חינם' בנוסח"
+      },
+      "special_ad_category_min_radius_km": {
+        "value": 25,
+        "source": "הנחה"
+      }
+    }
+  }
+}

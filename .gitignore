@@ -1,0 +1,10 @@
+.DS_Store
+.env
+__pycache__/
+*.pyc
+.ruff_cache/
+reports/
+knowledge/account-rules.json
+knowledge/business-outcomes.jsonl
+knowledge/clients/*
+!knowledge/clients/index.md
